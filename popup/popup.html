@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Site Blocker — Bloqueador de sitios</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="hero" id="hero">
+      <div class="hero__top">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.5 4.5H8A3.5 3.5 0 0 0 4.5 8v3.5"/>
+              <path d="M20.5 4.5H24A3.5 3.5 0 0 1 27.5 8v3.5"/>
+              <path d="M11.5 27.5H8A3.5 3.5 0 0 1 4.5 24v-3.5"/>
+              <path d="M20.5 27.5H24a3.5 3.5 0 0 0 3.5-3.5v-3.5"/>
+            </g>
+            <circle cx="16" cy="16" r="4.6" fill="#FF6F4E"/>
+          </svg>
+          <span class="brand__name">Simple Site Blocker</span>
+        </div>
+        <span class="status-pill" id="status-pill">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span id="status-pill-text">Activo</span>
+        </span>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__copy">
+          <h1 id="hero-title">Menos ruido, más enfoque.</h1>
+          <p class="hero__sub" id="hero-subtitle">Añade un sitio para empezar.</p>
+        </div>
+        <div class="switch-wrap">
+          <span class="switch-label" id="global-toggle-label">Bloqueo global</span>
+          <label class="switch">
+            <input
+              type="checkbox"
+              id="global-toggle"
+              role="switch"
+              aria-labelledby="global-toggle-label"
+              aria-describedby="hero-subtitle"
+              checked
+            >
+            <span class="switch__track" aria-hidden="true">
+              <span class="switch__thumb"></span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="current-card" id="current-card" aria-labelledby="current-label">
+        <div class="current-avatar" id="current-avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M3 12h18"/>
+            <path d="M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"/>
+          </svg>
+          <span class="current-avatar__letter" id="current-avatar-letter" hidden></span>
+        </div>
+        <div class="current-copy">
+          <p class="current-label" id="current-label">Sitio actual</p>
+          <p class="current-domain" id="current-domain">Cargando…</p>
+          <p class="current-meta" id="current-meta" hidden></p>
+        </div>
+        <button type="button" class="btn btn--sm btn--primary" id="current-action" hidden>Bloquear este sitio</button>
+      </section>
+
+      <section class="add" aria-labelledby="add-label">
+        <label class="section-label" for="site-input" id="add-label">Añadir un sitio</label>
+        <form id="add-form" class="add-form" novalidate>
+          <div class="site-field" id="site-field">
+            <input
+              id="site-input"
+              name="site"
+              type="text"
+              placeholder="ej. youtube.com"
+              required
+              maxlength="2048"
+              autocomplete="off"
+              autocapitalize="none"
+              autocorrect="off"
+              spellcheck="false"
+              inputmode="url"
+              enterkeyhint="done"
+              aria-describedby="site-hint site-message"
+            >
+            <button type="submit" class="btn btn--add" id="add-button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+              <span>Añadir</span>
+            </button>
+          </div>
+          <p class="field-hint" id="site-hint">Escribe un dominio o pega una URL. Se bloquean el sitio y sus subdominios.</p>
+          <p class="field-message" id="site-message" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="sites" aria-labelledby="list-heading">
+        <div class="sites__head">
+          <h2 class="section-label" id="list-heading">Sitios bloqueados</h2>
+          <span class="count" id="site-count" aria-hidden="true">0</span>
+        </div>
+        <p class="sites__note" id="list-paused-note" hidden>En pausa · se aplicarán al activar el bloqueo.</p>
+
+        <div class="empty" id="empty-state">
+          <svg class="empty__art" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle cx="32" cy="32" r="27" fill="none" stroke="#DCD2C3" stroke-width="1.4" stroke-dasharray="2.5 5" stroke-linecap="round"/>
+            <g fill="none" stroke="#224A3A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M25 18.5h-3.5a3 3 0 0 0-3 3V25"/>
+              <path d="M39 18.5h3.5a3 3 0 0 1 3 3V25"/>
+              <path d="M25 45.5h-3.5a3 3 0 0 1-3-3V39"/>
+              <path d="M39 45.5h3.5a3 3 0 0 0 3-3V39"/>
+            </g>
+            <circle cx="32" cy="32" r="5.2" fill="#FF6F4E"/>
+          </svg>
+          <div>
+            <p class="empty__title">Tu lista está vacía</p>
+            <p class="empty__text">Añade un dominio arriba o bloquea la página en la que estás.</p>
+          </div>
+        </div>
+
+        <ul class="site-list" id="site-list" aria-labelledby="list-heading" hidden></ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <rect x="5" y="10" width="14" height="10" rx="2.5"/>
+        <path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
+      </svg>
+      <span>Todo se guarda en este navegador.</span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" aria-hidden="true"></div>
+  <div class="sr-only" id="live-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <template id="site-item-template">
+    <li class="site-item">
+      <span class="site-avatar" aria-hidden="true"></span>
+      <span class="site-name"></span>
+      <button type="button" class="remove-btn" title="Quitar de la lista">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4 7h16"/>
+          <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>
+          <path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/>
+          <path d="M10 11v5M14 11v5"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sitio bloqueado · Simple Site Blocker</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11.5 4.5H8A3.5 3.5 0 0 0 4.5 8v3.5"/>
+            <path d="M20.5 4.5H24A3.5 3.5 0 0 1 27.5 8v3.5"/>
+            <path d="M11.5 27.5H8A3.5 3.5 0 0 1 4.5 24v-3.5"/>
+            <path d="M20.5 27.5H24a3.5 3.5 0 0 0 3.5-3.5v-3.5"/>
+          </g>
+          <circle cx="16" cy="16" r="4.6" fill="#FF6F4E"/>
+        </svg>
+        <span class="brand__name">Simple Site Blocker</span>
+      </div>
+      <span class="topbar__tag">
+        <span class="topbar__dot" aria-hidden="true"></span>
+        Modo enfoque
+      </span>
+    </header>
+
+    <section class="card" aria-labelledby="page-title">
+      <div class="card__main">
+        <div class="copy">
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Sitio bloqueado
+          </p>
+          <h1 id="page-title">Este sitio está <em>en pausa.</em></h1>
+          <p class="lead">
+            <strong id="site-name">Este sitio</strong> está en tu lista de bloqueo. Tómate un respiro; lo que buscabas puede esperar.
+          </p>
+          <div class="actions">
+            <button type="button" class="btn btn--primary" id="go-back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M19 12H5"/>
+                <path d="M11 18l-6-6 6-6"/>
+              </svg>
+              Volver atrás
+            </button>
+            <button type="button" class="btn btn--ghost" id="go-newtab">Nueva pestaña</button>
+          </div>
+        </div>
+
+        <div class="art" aria-hidden="true">
+          <svg class="art__icon" viewBox="0 0 128 128" focusable="false">
+            <defs>
+              <linearGradient id="art-bg" x1="16" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1D4F3C"/>
+                <stop offset="1" stop-color="#0D2B21"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="120" height="120" rx="31" fill="url(#art-bg)"/>
+            <g fill="none" stroke="#D8F36B" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M47 31H40a9 9 0 0 0-9 9v7"/>
+              <path d="M81 31h7a9 9 0 0 1 9 9v7"/>
+              <path d="M47 97H40a9 9 0 0 1-9-9v-7"/>
+              <path d="M81 97h7a9 9 0 0 0 9-9v-7"/>
+            </g>
+            <circle class="art__ring" cx="64" cy="64" r="19" fill="none" stroke="#FF6F4E" stroke-width="2.4"/>
+            <circle cx="64" cy="64" r="19" fill="#FF6F4E"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="tip">
+        <span class="tip__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5"/>
+            <path d="M12 7.6v.2"/>
+          </svg>
+        </span>
+        <p>
+          ¿Necesitas entrar? Abre el icono de <strong>Simple Site Blocker</strong> en la barra de herramientas y quita <strong id="tip-site">este sitio</strong> de la lista.
+        </p>
+      </div>
+    </section>
+
+    <footer class="page-footer">Bloqueado en este navegador. Tus datos no salen de aquí.</footer>
+  </main>
+
+  <script type="module" src="blocked.js"></script>
+</body>
+</html>
